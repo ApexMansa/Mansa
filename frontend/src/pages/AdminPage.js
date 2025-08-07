@@ -6,8 +6,9 @@ import { Textarea } from "../components/ui/textarea";
 import { Label } from "../components/ui/label";
 import { Progress } from "../components/ui/progress";
 import { Badge } from "../components/ui/badge";
-import { Upload, Video, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import { Upload, Video, CheckCircle, AlertCircle, Loader2, Shield } from "lucide-react";
 import { useToast } from "../hooks/use-toast";
+import AdminGuard from "../components/AdminGuard";
 import axios from "axios";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
