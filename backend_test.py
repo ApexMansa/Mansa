@@ -628,6 +628,35 @@ class VideoMobileBackendTester:
         # Test 11: CORS configuration
         self.test_cors_headers()
         
+        # === STRIPE PAYMENT SYSTEM TESTS ===
+        print("\n💳 Testing Stripe Payment System...")
+        
+        # Test 12: Server-side pricing security
+        session_id = self.test_server_side_pricing()
+        
+        # Test 13: Create checkout session
+        if not session_id:
+            session_id = self.test_create_checkout_session()
+        
+        # Test 14: Checkout session validation
+        self.test_checkout_session_validation()
+        
+        # Test 15: Checkout status retrieval
+        if session_id:
+            self.test_checkout_status(session_id)
+        
+        # Test 16: User access check
+        self.test_user_access_check()
+        
+        # Test 17: Webhook endpoint
+        self.test_webhook_endpoint()
+        
+        # Test 18: Database payment transactions
+        self.test_database_payment_transactions()
+        
+        # Test 19: Payment data format
+        self.test_payment_data_format()
+        
         # Summary
         self.print_summary()
     
