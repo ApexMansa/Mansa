@@ -23,7 +23,7 @@ const ModulesPage = () => {
 
   const fetchModules = async () => {
     try {
-      const response = await axios.get(`${API}/modules`);
+      const response = await axios.get(`${API}/modules/`);
       setModules(response.data);
     } catch (error) {
       console.error('Error fetching modules:', error);
