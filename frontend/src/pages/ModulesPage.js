@@ -5,7 +5,10 @@ import { Badge } from "../components/ui/badge";
 import { Progress } from "../components/ui/progress";
 import { Play, Lock, CheckCircle, Clock, Award } from "lucide-react";
 import { Link } from "react-router-dom";
-import { mockModules } from "../data/mock";
+import axios from "axios";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const ModulesPage = () => {
   const [modules, setModules] = useState([]);
