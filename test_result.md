@@ -242,9 +242,9 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Stripe Payment API - POST /api/payments/checkout/session"
+    - "Stripe API Key Configuration"
   stuck_tasks:
-    - "Frontend payment integration"
+    - "Stripe Payment API - POST /api/payments/checkout/session"
   test_all: false
   test_priority: "stuck_first"
 
