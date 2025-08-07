@@ -14,13 +14,31 @@ const ProgressPage = () => {
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
-    setUserProgress(mockUserProgress);
-    setBadges(mockBadges);
+    fetchUserProgress();
+    fetchUserBadges();
     
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const fetchUserProgress = async () => {
+    try {
+      const response = await axios.get(`${API}/users/default_user/progress`);
+      setUserProgress(response.data);
+    } catch (error) {
+      console.error('Error fetching user progress:', error);
+    }
+  };
+
+  const fetchUserBadges = async () => {
+    try {
+      const response = await axios.get(`${API}/users/default_user/badges`);
+      setBadges(response.data);
+    } catch (error) {
+      console.error('Error fetching badges:', error);
+    }
+  };
 
   if (!userProgress) return null;
 
