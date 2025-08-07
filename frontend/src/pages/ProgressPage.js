@@ -64,14 +64,13 @@ const ProgressPage = () => {
   }
 
   return (
-    <PaymentGuard>
-      <div 
-        className="min-h-screen pt-20 px-6"
-        style={{
-          background: `linear-gradient(225deg, #F5F5DC 0%, #8B4513 50%, #0a0a0a 100%)`,
-          transform: `translateY(${scrollY * 0.1}px)`
-        }}
-      >
+    <div 
+      className="min-h-screen pt-20 px-6"
+      style={{
+        background: `linear-gradient(225deg, #F5F5DC 0%, #8B4513 50%, #0a0a0a 100%)`,
+        transform: `translateY(${scrollY * 0.1}px)`
+      }}
+    >
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -187,8 +186,8 @@ const ProgressPage = () => {
                     <CheckCircle className="h-5 w-5 text-green-500" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-gray-800">Formation achetée</p>
-                    <p className="text-xs text-gray-500">Accès complet débloqué</p>
+                    <p className="text-sm font-medium text-gray-800">Formation disponible</p>
+                    <p className="text-xs text-gray-500">Prêt pour l'apprentissage</p>
                     <p className="text-xs text-gray-400 mt-1">Maintenant</p>
                   </div>
                 </div>
@@ -197,7 +196,7 @@ const ProgressPage = () => {
           </Card>
         </div>
       </div>
-    </PaymentGuard>
+    </div>
   );
 };
 
