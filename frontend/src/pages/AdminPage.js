@@ -39,8 +39,8 @@ const AdminPage = () => {
 
   const fetchModules = async () => {
     try {
-      console.log('Fetching modules from:', `${API}/modules`);
-      const response = await axios.get(`${API}/modules`);
+      console.log('Fetching modules from:', `${API}/modules/`);
+      const response = await axios.get(`${API}/modules/`);
       console.log('Modules response:', response.data);
       setModules(response.data);
     } catch (error) {
