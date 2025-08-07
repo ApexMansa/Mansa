@@ -2,8 +2,8 @@ from fastapi import APIRouter, HTTPException
 from typing import List
 from bson import ObjectId
 from datetime import datetime, timedelta
-from ..models.progress import UserProgress, Badge, ProgressSummary, ActivityLog
-from ..database import db
+from models.progress import UserProgress, Badge, ProgressSummary, ActivityLog
+from database import db
 import logging
 
 router = APIRouter(prefix="/api", tags=["progress"])
