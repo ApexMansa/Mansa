@@ -28,6 +28,15 @@ const ProgressPage = () => {
       setUserProgress(response.data);
     } catch (error) {
       console.error('Error fetching user progress:', error);
+      // Données par défaut en cas d'erreur
+      setUserProgress({
+        total_modules: 8,
+        completed_modules: 0,
+        overall_progress: 0,
+        total_watch_time: 0,
+        exercises_completed: 0,
+        badges_earned: 0
+      });
     }
   };
 
@@ -37,6 +46,8 @@ const ProgressPage = () => {
       setBadges(response.data);
     } catch (error) {
       console.error('Error fetching badges:', error);
+      // Données par défaut
+      setBadges([]);
     }
   };
 
