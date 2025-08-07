@@ -55,7 +55,7 @@ const ModulesPage = () => {
     }
   };
 
-  return (
+  const ModulesContent = () => (
     <div 
       className="min-h-screen pt-20 px-6"
       style={{
@@ -63,7 +63,7 @@ const ModulesPage = () => {
         transform: `translateY(${scrollY * 0.1}px)`
       }}
     >
-        <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold text-white mb-4">
@@ -193,6 +193,12 @@ const ModulesPage = () => {
         </div>
       </div>
     </div>
+  );
+
+  return (
+    <PaymentGuard showPreview={true}>
+      <ModulesContent />
+    </PaymentGuard>
   );
 };
 
