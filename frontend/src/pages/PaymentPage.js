@@ -2,8 +2,10 @@ import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
+import { Separator } from "../components/ui/separator";
 import { Check, CreditCard, Shield, Award, Video, Book } from "lucide-react";
 import { useToast } from "../hooks/use-toast";
+import ApplePayButton from "../components/ApplePayButton";
 import axios from "axios";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
