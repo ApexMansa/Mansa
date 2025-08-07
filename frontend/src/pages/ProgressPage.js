@@ -195,42 +195,6 @@ const ProgressPage = () => {
               </div>
             </CardContent>
           </Card>
-
-          {/* Module Progress Details */}
-          <Card 
-            className="lg:col-span-2 bg-gradient-to-r from-amber-50 to-white border-amber-300"
-            style={{ transform: `translateY(${scrollY * 0.01}px)` }}
-          >
-            <CardHeader>
-              <CardTitle className="text-gray-800 flex items-center">
-                <Camera className="mr-2 h-6 w-6 text-amber-600" />
-                Détail par Module
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {userProgress.moduleDetails.map((module) => (
-                  <div key={module.id} className="p-4 bg-white rounded-lg shadow-sm border border-amber-200">
-                    <div className="flex items-center justify-between mb-2">
-                      <h4 className="font-medium text-gray-800">{module.name}</h4>
-                      {module.completed && <CheckCircle className="h-5 w-5 text-green-500" />}
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Progression</span>
-                        <span className="text-gray-600">{module.progress}%</span>
-                      </div>
-                      <Progress value={module.progress} className="h-2" />
-                      <div className="flex justify-between text-xs text-gray-500">
-                        <span>Vidéos: {module.videosWatched}/{module.totalVideos}</span>
-                        <span>Exercices: {module.exercisesCompleted}/{module.totalExercises}</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
         </div>
       </div>
     </PaymentGuard>
