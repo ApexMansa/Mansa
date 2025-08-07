@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "./ui/button";
-import { Menu, X, Play, Award, BookOpen, Home, Settings } from "lucide-react";
+import { Menu, X, Play, Award, BookOpen, Home, Settings, CreditCard } from "lucide-react";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -49,9 +49,12 @@ const Navigation = () => {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button className="bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white">
-              Commencer
-            </Button>
+            <Link to="/payment">
+              <Button className="bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white">
+                <CreditCard className="mr-2 h-4 w-4" />
+                Acheter - 50€
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -88,9 +91,12 @@ const Navigation = () => {
                 );
               })}
               <div className="pt-4">
-                <Button className="w-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white">
-                  Commencer
-                </Button>
+                <Link to="/payment" onClick={() => setIsOpen(false)}>
+                  <Button className="w-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white">
+                    <CreditCard className="mr-2 h-4 w-4" />
+                    Acheter - 50€
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
