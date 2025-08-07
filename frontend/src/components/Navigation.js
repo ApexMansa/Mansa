@@ -10,7 +10,8 @@ const Navigation = () => {
   const navItems = [
     { path: "/", label: "Accueil", icon: Home },
     { path: "/modules", label: "Modules", icon: BookOpen },
-    { path: "/progress", label: "Progrès", icon: Award }
+    { path: "/progress", label: "Progrès", icon: Award },
+    { path: "/admin", label: "Admin", icon: Settings }
   ];
 
   return (
