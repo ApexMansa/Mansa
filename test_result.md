@@ -245,15 +245,18 @@ test_plan:
 
   - task: "Stripe Payment API - POST /api/payments/checkout/session"
     implemented: true
-    working: true
+    working: false
     file: "/app/backend/routes/payments.py"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: true
           agent: "testing"
           comment: "✅ PASS - Checkout session creation works perfectly. Creates valid Stripe checkout URLs with session IDs. Server-side pricing correctly enforced (50 EUR for video_course package)."
+        - working: false
+          agent: "user"
+          comment: "❌ USER REPORTED - Payment page doesn't work. Frontend button click doesn't trigger API call to create checkout session. Stripe 401 errors in console suggest API key issues."
 
   - task: "Stripe Payment API - GET /api/payments/checkout/status/{session_id}"
     implemented: true
