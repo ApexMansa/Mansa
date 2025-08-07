@@ -48,7 +48,13 @@ async def get_user_progress(user_id: str = "default_user"):
         # Compter les exercices terminés
         exercises_completed = await db.user_progress.aggregate([
             {"$match": {"user_id": user_id}},
-            {"$project": {"exercises_count": {"$size": "$exercises_completed"}}},
+            {"$project": {
+                "exercises_count": {
+                    "$size": {
+                        "$ifNull": ["$exercises_completed", []]
+                    }
+                }
+            }},
             {"$group": {"_id": None, "total": {"$sum": "$exercises_count"}}}
         ]).to_list(1)
         
