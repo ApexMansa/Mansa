@@ -19,6 +19,7 @@ function App() {
           <Route path="/modules" element={<ModulesPage />} />
           <Route path="/module/:id" element={<ModuleDetailPage />} />
           <Route path="/progress" element={<ProgressPage />} />
+          <Route path="/admin" element={<AdminPage />} />
         </Routes>
         <Toaster />
       </BrowserRouter>
