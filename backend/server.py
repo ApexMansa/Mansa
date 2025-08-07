@@ -10,6 +10,8 @@ from pathlib import Path
 from routes.modules import router as modules_router
 from routes.videos import router as videos_router
 from routes.progress import router as progress_router
+from routes.payments import router as payments_router
+from routes.webhook import router as webhook_router
 from database import init_database
 
 ROOT_DIR = Path(__file__).parent
@@ -29,7 +31,7 @@ api_router = APIRouter(prefix="/api")
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
-    return {"message": "VideoMobile Pro API - Ready for video training!"}
+    return {"message": "VideoMobile Pro API - Ready for video training with payments!"}
 
 # Include the router in the main app
 app.include_router(api_router)
@@ -38,6 +40,8 @@ app.include_router(api_router)
 app.include_router(modules_router)
 app.include_router(videos_router)
 app.include_router(progress_router)
+app.include_router(payments_router)
+app.include_router(webhook_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -60,6 +64,7 @@ async def startup_event():
     try:
         await init_database()
         logger.info("✅ Database initialized successfully")
+        logger.info("💳 Stripe payment system ready")
     except Exception as e:
         logger.error(f"❌ Error initializing database: {str(e)}")
 
