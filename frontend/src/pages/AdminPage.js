@@ -194,18 +194,24 @@ const AdminPage = () => {
               {/* Module Selection */}
               <div>
                 <Label htmlFor="module">Module de destination *</Label>
-                <Select value={selectedModule} onValueChange={setSelectedModule}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Sélectionnez un module" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {modules.map((module) => (
-                      <SelectItem key={module.id} value={module.id}>
-                        {module.order}. {module.title}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <select 
+                  id="module"
+                  value={selectedModule} 
+                  onChange={(e) => setSelectedModule(e.target.value)}
+                  className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                >
+                  <option value="">Sélectionnez un module</option>
+                  {modules.map((module) => (
+                    <option key={module.id} value={module.id}>
+                      {module.order}. {module.title}
+                    </option>
+                  ))}
+                </select>
+                {modules.length === 0 && (
+                  <p className="text-sm text-red-600 mt-1">
+                    Impossible de charger les modules. Vérifiez la connexion API.
+                  </p>
+                )}
               </div>
 
               {/* Video Info */}
