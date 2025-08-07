@@ -12,7 +12,7 @@ from pathlib import Path
 import time
 
 # Configuration
-BACKEND_URL = "https://a7c0429d-e959-4cea-9848-d78e07a703b6.preview.emergentagent.com/api"
+BACKEND_URL = "https://586edea0-d4a8-4510-a9ee-b3d1f6d6bf80.preview.emergentagent.com/api"
 USER_ID = "default_user"
 
 class VideoMobileBackendTester:
