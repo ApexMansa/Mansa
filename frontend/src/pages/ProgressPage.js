@@ -63,7 +63,7 @@ const ProgressPage = () => {
     );
   }
 
-  return (
+  const ProgressContent = () => (
     <div 
       className="min-h-screen pt-20 px-6"
       style={{
@@ -197,6 +197,12 @@ const ProgressPage = () => {
         </div>
       </div>
     </div>
+  );
+
+  return (
+    <PaymentGuard>
+      <ProgressContent />
+    </PaymentGuard>
   );
 };
 
