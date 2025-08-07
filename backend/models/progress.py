@@ -3,39 +3,22 @@ from typing import List, Optional
 from datetime import datetime
 from bson import ObjectId
 
-class PyObjectId(ObjectId):
-    @classmethod
-    def __get_validators__(cls):
-        yield cls.validate
-
-    @classmethod
-    def validate(cls, v):
-        if not ObjectId.is_valid(v):
-            raise ValueError("Invalid objectid")
-        return ObjectId(v)
-
-    @classmethod
-    def __modify_schema__(cls, field_schema):
-        field_schema.update(type="string")
-
 class UserProgress(BaseModel):
-    id: Optional[PyObjectId] = Field(default_factory=PyObjectId, alias="_id")
+    id: Optional[str] = Field(default=None, alias="_id")
     user_id: str = "default_user"  # Pour simplifier, un seul utilisateur pour le moment
-    module_id: PyObjectId
+    module_id: str
     status: str = "not_started"  # 'not_started', 'in_progress', 'completed'
     progress: int = 0  # 0-100
-    videos_watched: List[PyObjectId] = []
+    videos_watched: List[str] = []
     exercises_completed: List[str] = []
     last_video_position: int = 0  # Position en secondes de la dernière vidéo regardée
     last_updated: datetime = Field(default_factory=datetime.utcnow)
 
     class Config:
         allow_population_by_field_name = True
-        arbitrary_types_allowed = True
-        json_encoders = {ObjectId: str}
 
 class Badge(BaseModel):
-    id: Optional[PyObjectId] = Field(default_factory=PyObjectId, alias="_id")
+    id: Optional[str] = Field(default=None, alias="_id")
     name: str
     description: str
     icon: str
@@ -45,8 +28,6 @@ class Badge(BaseModel):
 
     class Config:
         allow_population_by_field_name = True
-        arbitrary_types_allowed = True
-        json_encoders = {ObjectId: str}
 
 class ProgressSummary(BaseModel):
     total_modules: int
