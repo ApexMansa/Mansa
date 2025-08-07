@@ -17,6 +17,7 @@ import {
   Download
 } from "lucide-react";
 import VideoPlayer from "../components/VideoPlayer";
+import PaymentGuard from "../components/PaymentGuard";
 import { useToast } from "../hooks/use-toast";
 import axios from "axios";
 
