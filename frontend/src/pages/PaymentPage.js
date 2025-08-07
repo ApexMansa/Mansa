@@ -34,6 +34,8 @@ const PaymentPage = () => {
       variant: "destructive"
     });
   };
+
+  const courseFeatures = [
     "8 modules de formation professionnelle",
     "Vidéos HD avec lecteur avancé",
     "Exercices pratiques et corrections",
