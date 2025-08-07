@@ -44,10 +44,10 @@ const HomePage = () => {
             à travers 8 modules progressifs conçus par des experts.
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
-            <Link to="/modules">
-              <Button size="lg" className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 text-lg">
+            <Link to="/payment">
+              <Button size="lg" className="bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white px-8 py-3 text-lg">
                 <Play className="mr-2 h-5 w-5" />
-                Commencer la Formation
+                Acheter la Formation - 50€
               </Button>
             </Link>
             <Link to="/progress">
