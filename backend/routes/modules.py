@@ -2,10 +2,10 @@ from fastapi import APIRouter, HTTPException, Depends
 from typing import List
 from bson import ObjectId
 from datetime import datetime
-from ..models.module import Module, ModuleResponse
-from ..models.progress import UserProgress
-from ..models.video import Video
-from ..database import db
+from models.module import Module, ModuleResponse
+from models.progress import UserProgress
+from models.video import Video
+from database import db
 import logging
 
 router = APIRouter(prefix="/api/modules", tags=["modules"])
