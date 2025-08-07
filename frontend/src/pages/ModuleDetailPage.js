@@ -27,17 +27,31 @@ const ModuleDetailPage = () => {
   const { id } = useParams();
   const { toast } = useToast();
   const [module, setModule] = useState(null);
+  const [videos, setVideos] = useState([]);
   const [currentVideo, setCurrentVideo] = useState(0);
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
-    const moduleData = mockModules.find(m => m.id === parseInt(id));
-    setModule(moduleData);
+    fetchModuleData();
     
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [id]);
+
+  const fetchModuleData = async () => {
+    try {
+      // Récupérer les données du module
+      const moduleResponse = await axios.get(`${API}/modules/${id}`);
+      setModule(moduleResponse.data);
+
+      // Récupérer les vidéos du module
+      const videosResponse = await axios.get(`${API}/modules/${id}/videos`);
+      setVideos(videosResponse.data);
+    } catch (error) {
+      console.error('Error fetching module data:', error);
+    }
+  };
 
   const handleVideoComplete = () => {
     toast({
