@@ -351,7 +351,7 @@ const ModuleDetailPage = () => {
           </div>
         </div>
       </div>
-    </PaymentGuard>
+    </div>
   );
 };
 
