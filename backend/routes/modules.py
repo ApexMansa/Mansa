@@ -16,7 +16,7 @@ async def get_module_progress(module_id: str, user_id: str = "default_user") -> 
     try:
         progress = await db.user_progress.find_one({
             "user_id": user_id,
-            "module_id": ObjectId(module_id)
+            "module_id": module_id
         })
         return progress["progress"] if progress else 0
     except Exception:
@@ -25,7 +25,7 @@ async def get_module_progress(module_id: str, user_id: str = "default_user") -> 
 async def get_video_count(module_id: str) -> int:
     """Compter le nombre de vidéos dans un module"""
     try:
-        count = await db.videos.count_documents({"module_id": ObjectId(module_id)})
+        count = await db.videos.count_documents({"module_id": module_id})
         return count
     except Exception:
         return 0
