@@ -5,6 +5,7 @@ import HomePage from "./pages/HomePage";
 import ModulesPage from "./pages/ModulesPage";
 import ProgressPage from "./pages/ProgressPage";
 import ModuleDetailPage from "./pages/ModuleDetailPage";
+import AdminPage from "./pages/AdminPage";
 import Navigation from "./components/Navigation";
 import { Toaster } from "./components/ui/toaster";
 
