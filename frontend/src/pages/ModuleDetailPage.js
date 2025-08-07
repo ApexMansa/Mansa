@@ -72,7 +72,7 @@ const ModuleDetailPage = () => {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
-  return (
+  const ModuleContent = () => (
     <div 
       className="min-h-screen pt-20 px-6"
       style={{
@@ -94,8 +94,8 @@ const ModuleDetailPage = () => {
             <div className="flex items-start justify-between mb-4">
               <div>
                 <Badge className="bg-amber-600 text-white mb-2">Module {id}</Badge>
-                <h1 className="text-4xl font-bold text-gray-800 mb-2">{module.title}</h1>
-                <p className="text-lg text-gray-600 mb-4">{module.description}</p>
+                <h1 className="text-4xl font-bold text-gray-800 mb-2">{module?.title}</h1>
+                <p className="text-lg text-gray-600 mb-4">{module?.description}</p>
               </div>
               <Award className="h-12 w-12 text-amber-600" />
             </div>
@@ -103,26 +103,26 @@ const ModuleDetailPage = () => {
             <div className="flex items-center gap-6 text-sm text-gray-600 mb-4">
               <span className="flex items-center">
                 <Clock className="mr-1 h-4 w-4" />
-                {module.duration}
+                {module?.duration}
               </span>
-              <Badge variant="outline">{module.difficulty}</Badge>
+              <Badge variant="outline">{module?.difficulty}</Badge>
               <span className="flex items-center">
                 <Video className="mr-1 h-4 w-4" />
-                {module.videos?.length || 3} vidéos
+                {videos?.length || 0} vidéos
               </span>
               <span className="flex items-center">
                 <PenTool className="mr-1 h-4 w-4" />
-                {module.exercises?.length || 2} exercices
+                {module?.exercises?.length || 0} exercices
               </span>
             </div>
 
-            {module.status === 'in_progress' && (
+            {module?.status === 'in_progress' && (
               <div className="mb-4">
                 <div className="flex justify-between items-center mb-2">
                   <span className="font-medium text-gray-700">Progression</span>
-                  <span className="font-medium text-gray-700">{module.progress}%</span>
+                  <span className="font-medium text-gray-700">{module?.progress || 0}%</span>
                 </div>
-                <Progress value={module.progress} className="h-3" />
+                <Progress value={module?.progress || 0} className="h-3" />
               </div>
             )}
           </div>
@@ -135,24 +135,25 @@ const ModuleDetailPage = () => {
             <Card className="bg-black border-amber-400">
               <CardContent className="p-0">
                 <div className="aspect-video bg-gray-900 rounded-lg overflow-hidden">
-                  <div className="w-full h-full flex items-center justify-center">
-                    <div className="text-center text-white">
-                      <Play className="h-16 w-16 mx-auto mb-4 text-amber-400" />
-                      <h3 className="text-xl font-semibold mb-2">
-                        {module.videos?.[currentVideo]?.title || "Introduction au Module"}
-                      </h3>
-                      <p className="text-gray-300 mb-4">
-                        Durée: {module.videos?.[currentVideo]?.duration || "15:30"}
-                      </p>
-                      <Button 
-                        className="bg-amber-600 hover:bg-amber-700"
-                        onClick={handleVideoComplete}
-                      >
-                        <Play className="mr-2 h-4 w-4" />
-                        Lancer la Vidéo
-                      </Button>
+                  {videos && videos.length > 0 && currentVideo < videos.length ? (
+                    <VideoPlayer 
+                      videoId={videos[currentVideo]?.id}
+                      onVideoComplete={handleVideoComplete}
+                      autoPlay={false}
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <div className="text-center text-white">
+                        <Play className="h-16 w-16 mx-auto mb-4 text-amber-400" />
+                        <h3 className="text-xl font-semibold mb-2">
+                          Module en préparation
+                        </h3>
+                        <p className="text-gray-300 mb-4">
+                          Les vidéos seront bientôt disponibles
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -178,12 +179,14 @@ const ModuleDetailPage = () => {
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-3">
-                      {module.keyTopics.map((topic, index) => (
+                      {module?.keyTopics?.map((topic, index) => (
                         <li key={index} className="flex items-start space-x-3">
                           <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                           <span className="text-gray-700">{topic}</span>
                         </li>
-                      ))}
+                      )) || (
+                        <li className="text-gray-500 italic">Contenu en cours de préparation...</li>
+                      )}
                     </ul>
                   </CardContent>
                 </Card>
@@ -191,45 +194,30 @@ const ModuleDetailPage = () => {
 
               <TabsContent value="exercises" className="mt-4">
                 <div className="space-y-4">
-                  <Card className="bg-gradient-to-b from-white to-amber-50 border-amber-300">
-                    <CardHeader>
-                      <CardTitle className="text-gray-800">Exercice Pratique #1</CardTitle>
-                      <CardDescription>Appliquez la règle des tiers dans vos prises</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-gray-600 mb-4">
-                        Créez 5 vidéos courtes (30 secondes chacune) en utilisant la règle des tiers. 
-                        Variez les sujets et les angles pour une pratique complète.
-                      </p>
-                      <Button 
-                        className="bg-green-600 hover:bg-green-700"
-                        onClick={() => handleExerciseComplete(1)}
-                      >
-                        <CheckCircle className="mr-2 h-4 w-4" />
-                        Marquer comme Terminé
-                      </Button>
-                    </CardContent>
-                  </Card>
-
-                  <Card className="bg-gradient-to-b from-white to-amber-50 border-amber-300">
-                    <CardHeader>
-                      <CardTitle className="text-gray-800">Exercice Pratique #2</CardTitle>
-                      <CardDescription>Créativité avec les lignes directrices</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-gray-600 mb-4">
-                        Utilisez des éléments naturels ou architecturaux pour créer des lignes qui dirigent 
-                        le regard vers votre sujet principal.
-                      </p>
-                      <Button 
-                        className="bg-green-600 hover:bg-green-700"
-                        onClick={() => handleExerciseComplete(2)}
-                      >
-                        <CheckCircle className="mr-2 h-4 w-4" />
-                        Marquer comme Terminé
-                      </Button>
-                    </CardContent>
-                  </Card>
+                  {module?.exercises?.length > 0 ? module.exercises.map((exercise, index) => (
+                    <Card key={exercise.id} className="bg-gradient-to-b from-white to-amber-50 border-amber-300">
+                      <CardHeader>
+                        <CardTitle className="text-gray-800">Exercice Pratique #{index + 1}</CardTitle>
+                        <CardDescription>{exercise.title}</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-gray-600 mb-4">{exercise.description}</p>
+                        <Button 
+                          className="bg-green-600 hover:bg-green-700"
+                          onClick={() => handleExerciseComplete(exercise.id)}
+                        >
+                          <CheckCircle className="mr-2 h-4 w-4" />
+                          {exercise.completed ? 'Terminé' : 'Marquer comme Terminé'}
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  )) : (
+                    <Card className="bg-gradient-to-b from-white to-amber-50 border-amber-300">
+                      <CardContent className="p-6">
+                        <p className="text-gray-500 italic text-center">Exercices en cours de préparation...</p>
+                      </CardContent>
+                    </Card>
+                  )}
                 </div>
               </TabsContent>
 
@@ -239,29 +227,21 @@ const ModuleDetailPage = () => {
                     <CardTitle className="text-gray-800">Ressources Téléchargeables</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between p-3 bg-white rounded border border-amber-200">
-                        <span className="text-gray-700">Guide PDF - Règles de composition</span>
-                        <Button size="sm" variant="outline">
-                          <Download className="mr-2 h-4 w-4" />
-                          Télécharger
-                        </Button>
+                    {module?.resources?.length > 0 ? (
+                      <div className="space-y-3">
+                        {module.resources.map((resource) => (
+                          <div key={resource.id} className="flex items-center justify-between p-3 bg-white rounded border border-amber-200">
+                            <span className="text-gray-700">{resource.title}</span>
+                            <Button size="sm" variant="outline">
+                              <Download className="mr-2 h-4 w-4" />
+                              Télécharger
+                            </Button>
+                          </div>
+                        ))}
                       </div>
-                      <div className="flex items-center justify-between p-3 bg-white rounded border border-amber-200">
-                        <span className="text-gray-700">Grille de composition pour smartphone</span>
-                        <Button size="sm" variant="outline">
-                          <Download className="mr-2 h-4 w-4" />
-                          Télécharger
-                        </Button>
-                      </div>
-                      <div className="flex items-center justify-between p-3 bg-white rounded border border-amber-200">
-                        <span className="text-gray-700">Checklist d'évaluation</span>
-                        <Button size="sm" variant="outline">
-                          <Download className="mr-2 h-4 w-4" />
-                          Télécharger
-                        </Button>
-                      </div>
-                    </div>
+                    ) : (
+                      <p className="text-gray-500 italic text-center">Ressources en cours de préparation...</p>
+                    )}
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -280,11 +260,7 @@ const ModuleDetailPage = () => {
               </CardHeader>
               <CardContent className="p-0">
                 <div className="space-y-1">
-                  {(module.videos || [
-                    { id: 1, title: "Introduction aux bases", duration: "12:30", completed: true },
-                    { id: 2, title: "Techniques avancées", duration: "18:45", completed: false },
-                    { id: 3, title: "Mise en pratique", duration: "15:20", completed: false }
-                  ]).map((video, index) => (
+                  {videos && videos.length > 0 ? videos.map((video, index) => (
                     <div
                       key={video.id}
                       className={`
@@ -299,7 +275,7 @@ const ModuleDetailPage = () => {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-3">
                           <div className="flex-shrink-0">
-                            {video.completed ? (
+                            {video.watched ? (
                               <CheckCircle className="h-5 w-5 text-green-400" />
                             ) : (
                               <Play className="h-5 w-5" />
@@ -307,12 +283,17 @@ const ModuleDetailPage = () => {
                           </div>
                           <div>
                             <p className="font-medium text-sm">{video.title}</p>
-                            <p className="text-xs opacity-75">{video.duration}</p>
+                            <p className="text-xs opacity-75">{formatDuration(video.duration)}</p>
                           </div>
                         </div>
                       </div>
                     </div>
-                  ))}
+                  )) : (
+                    <div className="p-4 text-center text-amber-100">
+                      <p className="text-sm">Aucune vidéo disponible</p>
+                      <p className="text-xs opacity-75">Contenu en cours d'ajout</p>
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -352,6 +333,19 @@ const ModuleDetailPage = () => {
         </div>
       </div>
     </div>
+  );
+
+  const formatDuration = (seconds) => {
+    if (!seconds) return "Non définie";
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+  };
+
+  return (
+    <PaymentGuard>
+      <ModuleContent />
+    </PaymentGuard>
   );
 };
 
