@@ -14,7 +14,7 @@ async def get_user_progress(user_id: str = "default_user"):
     """Récupérer le résumé de progression d'un utilisateur"""
     try:
         # Compter le nombre total de modules
-        total_modules = await db.modules.count_documents({"status": "published"})
+        total_modules = await db.modules.count_documents({})
         
         # Compter les modules terminés
         completed_modules = await db.user_progress.count_documents({
