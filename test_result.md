@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Tester le backend de l'application de formation vidéographie avec les fonctionnalités suivantes : API Modules, API Upload Vidéos, API Progression, et vérifications de base de données MongoDB, CORS, et initialisation DB"
+user_problem_statement: "Tester le système de paiement Stripe nouvellement intégré dans l'application de formation vidéographie. Fonctionnalités à tester : API de Paiement Stripe, Sécurité, Base de données, Webhooks"
 
 backend:
   - task: "API Modules - GET /api/modules"
