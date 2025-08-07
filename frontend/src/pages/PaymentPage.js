@@ -152,7 +152,23 @@ const PaymentPage = () => {
                 </Badge>
               </div>
 
-              {/* Bouton de paiement */}
+              {/* Bouton Apple Pay */}
+              <ApplePayButton
+                amount={50}
+                onPaymentSuccess={handleApplePaySuccess}
+                onPaymentError={handleApplePayError}
+              />
+
+              <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                  <Separator className="w-full" />
+                </div>
+                <div className="relative flex justify-center text-sm">
+                  <span className="bg-white px-2 text-gray-500">Ou</span>
+                </div>
+              </div>
+
+              {/* Bouton de paiement Stripe */}
               <Button
                 onClick={handlePayment}
                 disabled={isLoading}
@@ -166,7 +182,7 @@ const PaymentPage = () => {
                 ) : (
                   <>
                     <CreditCard className="mr-2 h-5 w-5" />
-                    Acheter Maintenant - 50€
+                    Payer avec Carte - 50€
                   </>
                 )}
               </Button>
