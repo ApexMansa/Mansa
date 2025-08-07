@@ -15,7 +15,25 @@ const PaymentPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const courseFeatures = [
+  const handleApplePaySuccess = () => {
+    toast({
+      title: "Paiement Apple Pay réussi !",
+      description: "Redirection vers la page de confirmation...",
+    });
+    // Redirection vers la page de succès après un court délai
+    setTimeout(() => {
+      window.location.href = "/payment/success?session_id=apple_pay_success";
+    }, 2000);
+  };
+
+  const handleApplePayError = (error) => {
+    console.error("Apple Pay error:", error);
+    toast({
+      title: "Erreur Apple Pay",
+      description: "Le paiement n'a pas pu être traité. Essayez avec une carte.",
+      variant: "destructive"
+    });
+  };
     "8 modules de formation professionnelle",
     "Vidéos HD avec lecteur avancé",
     "Exercices pratiques et corrections",
