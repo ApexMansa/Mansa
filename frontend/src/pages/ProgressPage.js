@@ -237,7 +237,7 @@ const ProgressPage = () => {
           </Card>
         </div>
       </div>
-    </div>
+    </PaymentGuard>
   );
 };
 
