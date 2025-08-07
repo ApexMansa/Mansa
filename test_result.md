@@ -238,10 +238,12 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus: []
-  stuck_tasks: []
-  test_all: true
-  test_priority: "high_first"
+  current_focus:
+    - "Stripe Payment API - POST /api/payments/checkout/session"
+  stuck_tasks:
+    - "Frontend payment integration"
+  test_all: false
+  test_priority: "stuck_first"
 
   - task: "Stripe Payment API - POST /api/payments/checkout/session"
     implemented: true
