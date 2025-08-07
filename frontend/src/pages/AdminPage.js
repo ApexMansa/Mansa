@@ -526,11 +526,6 @@ const AdminPage = () => {
     </div>
   );
 
-  return (
-    <AdminGuard>
-      <AdminContent />
-    </AdminGuard>
-  );
 };
 
 export default AdminPage;
