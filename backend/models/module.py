@@ -3,20 +3,22 @@ from typing import List, Optional
 from datetime import datetime
 from bson import ObjectId
 
-class PyObjectId(ObjectId):
-    @classmethod
-    def __get_validators__(cls):
-        yield cls.validate
+class Module(BaseModel):
+    id: Optional[str] = Field(default=None, alias="_id")
+    title: str
+    description: str
+    order: int
+    difficulty: str
+    duration: str
+    keyTopics: List[str] = []
+    status: str = "published"  # 'draft', 'published'
+    exercises: List[dict] = []
+    resources: List[dict] = []
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
 
-    @classmethod
-    def validate(cls, v):
-        if not ObjectId.is_valid(v):
-            raise ValueError("Invalid objectid")
-        return ObjectId(v)
-
-    @classmethod
-    def __modify_schema__(cls, field_schema):
-        field_schema.update(type="string")
+    class Config:
+        allow_population_by_field_name = True
 
 class Exercise(BaseModel):
     id: str
@@ -30,25 +32,6 @@ class Resource(BaseModel):
     type: str  # 'pdf', 'image', 'doc'
     filename: str
     filepath: str
-
-class Module(BaseModel):
-    id: Optional[PyObjectId] = Field(default_factory=PyObjectId, alias="_id")
-    title: str
-    description: str
-    order: int
-    difficulty: str
-    duration: str
-    keyTopics: List[str] = []
-    status: str = "published"  # 'draft', 'published'
-    exercises: List[Exercise] = []
-    resources: List[Resource] = []
-    created_at: datetime = Field(default_factory=datetime.utcnow)
-    updated_at: datetime = Field(default_factory=datetime.utcnow)
-
-    class Config:
-        allow_population_by_field_name = True
-        arbitrary_types_allowed = True
-        json_encoders = {ObjectId: str}
 
 class ModuleResponse(BaseModel):
     id: str
