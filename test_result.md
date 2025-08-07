@@ -243,6 +243,104 @@ test_plan:
   test_all: true
   test_priority: "high_first"
 
+  - task: "Stripe Payment API - POST /api/payments/checkout/session"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/payments.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASS - Checkout session creation works perfectly. Creates valid Stripe checkout URLs with session IDs. Server-side pricing correctly enforced (50 EUR for video_course package)."
+
+  - task: "Stripe Payment API - GET /api/payments/checkout/status/{session_id}"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/payments.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASS - Checkout status retrieval works correctly. Returns proper status data: session_id, status, payment_status, amount_total (5000 cents = 50 EUR), currency (eur), and metadata."
+
+  - task: "Stripe Payment API - GET /api/payments/user/default_user/access"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/payments.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASS - User access check works correctly. Returns proper access status: user_id, has_access (false for unpaid users), access_type (none), and payment_date (null for unpaid)."
+
+  - task: "Stripe Payment Security - Server-side Pricing"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/payments.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASS - Security correctly implemented. Prices defined server-side in PACKAGES constant (50 EUR for video_course). Client cannot manipulate pricing. Package validation rejects invalid package_ids with 400 status."
+
+  - task: "Stripe Payment Security - Parameter Validation"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/payments.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASS - Parameter validation works correctly. Invalid package_id rejected with 400 status and proper error message. Dynamic URL construction for success/cancel URLs working properly."
+
+  - task: "Stripe Database Integration - payment_transactions Collection"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/payments.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASS - Database integration works perfectly. payment_transactions collection created automatically. Transaction records inserted during session creation with proper data structure: session_id, user_id, amount, currency, payment_status, metadata."
+
+  - task: "Stripe Database Integration - Data Format"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/payments.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASS - Data format validation successful. Amounts stored correctly (5000 cents = 50.00 EUR), currency as 'eur', proper metadata structure with package_id, user_id, course_name."
+
+  - task: "Stripe Webhook - POST /api/webhook/stripe"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/webhook.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ PASS - Webhook endpoint exists and properly validates Stripe signatures. Correctly rejects requests without proper Stripe-Signature header with 400 status. Security validation working as expected."
+
 agent_communication:
     - agent: "testing"
       message: "Comprehensive backend testing completed. Fixed critical import and Pydantic compatibility issues. All major APIs working correctly: modules retrieval (8 modules), video upload/listing, progress tracking, badge system. Database properly initialized. CORS configured. Success rate: 91.7% (11/12 tests passed). Minor fixes applied during testing for MongoDB aggregation queries and missing dependencies."
+    - agent: "testing"
+      message: "🎯 STRIPE PAYMENT SYSTEM TESTING COMPLETED - All payment APIs working perfectly! ✅ Checkout session creation (50 EUR video_course) ✅ Status retrieval with proper data format ✅ User access verification ✅ Server-side pricing security ✅ Parameter validation ✅ Database integration (payment_transactions collection) ✅ Webhook endpoint with signature validation. Success rate: 94.7% (18/19 tests passed). Only minor CORS header issue detected (non-critical). Payment system ready for production use."
