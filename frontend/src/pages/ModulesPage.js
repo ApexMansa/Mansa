@@ -193,7 +193,7 @@ const ModulesPage = () => {
           ))}
         </div>
       </div>
-    </div>
+    </PaymentGuard>
   );
 };
 
