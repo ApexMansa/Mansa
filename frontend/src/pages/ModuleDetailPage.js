@@ -16,8 +16,12 @@ import {
   Award,
   Download
 } from "lucide-react";
-import { mockModules } from "../data/mock";
+import VideoPlayer from "../components/VideoPlayer";
 import { useToast } from "../hooks/use-toast";
+import axios from "axios";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const ModuleDetailPage = () => {
   const { id } = useParams();
