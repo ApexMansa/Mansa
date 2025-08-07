@@ -3,7 +3,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../co
 import { Badge } from "../components/ui/badge";
 import { Progress } from "../components/ui/progress";
 import { Award, Star, Trophy, Target, CheckCircle, Clock, Camera } from "lucide-react";
-import { mockUserProgress, mockBadges } from "../data/mock";
+import axios from "axios";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const ProgressPage = () => {
   const [userProgress, setUserProgress] = useState(null);
