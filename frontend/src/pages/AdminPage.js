@@ -39,9 +39,12 @@ const AdminPage = () => {
 
   const fetchModules = async () => {
     try {
+      console.log('Fetching modules from:', `${API}/modules`);
       const response = await axios.get(`${API}/modules`);
+      console.log('Modules response:', response.data);
       setModules(response.data);
     } catch (error) {
+      console.error('Error fetching modules:', error.response?.data || error.message);
       toast({
         title: "Erreur",
         description: "Impossible de charger les modules",
