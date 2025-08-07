@@ -40,7 +40,16 @@ const ProgressPage = () => {
     }
   };
 
-  if (!userProgress) return null;
+  if (!userProgress) {
+    return (
+      <div className="min-h-screen pt-20 px-6 flex items-center justify-center bg-gradient-to-b from-gray-50 to-white">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-amber-400 border-t-transparent mx-auto mb-4"></div>
+          <p className="text-lg text-gray-600">Chargement de vos progrès...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div 
