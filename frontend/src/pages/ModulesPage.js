@@ -56,14 +56,15 @@ const ModulesPage = () => {
   };
 
   return (
-    <div 
-      className="min-h-screen pt-20 px-6"
-      style={{
-        background: `linear-gradient(135deg, #0a0a0a 0%, #8B4513 50%, #F5F5DC 100%)`,
-        transform: `translateY(${scrollY * 0.1}px)`
-      }}
-    >
-      <div className="max-w-6xl mx-auto">
+    <PaymentGuard showPreview={true}>
+      <div 
+        className="min-h-screen pt-20 px-6"
+        style={{
+          background: `linear-gradient(135deg, #0a0a0a 0%, #8B4513 50%, #F5F5DC 100%)`,
+          transform: `translateY(${scrollY * 0.1}px)`
+        }}
+      >
+        <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold text-white mb-4">
