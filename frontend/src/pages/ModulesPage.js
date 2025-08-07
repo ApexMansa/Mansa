@@ -15,11 +15,22 @@ const ModulesPage = () => {
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
-    setModules(mockModules);
+    fetchModules();
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const fetchModules = async () => {
+    try {
+      const response = await axios.get(`${API}/modules`);
+      setModules(response.data);
+    } catch (error) {
+      console.error('Error fetching modules:', error);
+      // En cas d'erreur, on peut garder un fallback
+      setModules([]);
+    }
+  };
 
   const getStatusIcon = (status) => {
     switch (status) {
