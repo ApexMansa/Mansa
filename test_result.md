@@ -251,7 +251,7 @@ test_plan:
     file: "/app/backend/routes/payments.py"
     stuck_count: 1
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: true
           agent: "testing"
@@ -259,6 +259,9 @@ test_plan:
         - working: false
           agent: "user"
           comment: "❌ USER REPORTED - Payment page doesn't work. Frontend button click doesn't trigger API call to create checkout session. Stripe 401 errors in console suggest API key issues."
+        - working: false
+          agent: "testing"
+          comment: "❌ CRITICAL ISSUE IDENTIFIED - Root cause found: Invalid Stripe API key 'sk_test_emergent' returns 401 Unauthorized from Stripe API. Backend endpoints work correctly but use invalid key. CORS headers are present (access-control-allow-origin: *, access-control-allow-credentials: true). Frontend 401 errors are due to invalid Stripe API key, not CORS or backend logic issues."
 
   - task: "Stripe Payment API - GET /api/payments/checkout/status/{session_id}"
     implemented: true
