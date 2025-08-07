@@ -3,9 +3,9 @@ from fastapi.responses import StreamingResponse
 from typing import List
 from bson import ObjectId
 from datetime import datetime
-from ..models.video import Video, VideoResponse, VideoUploadRequest
-from ..models.progress import UserProgress
-from ..database import db
+from models.video import Video, VideoResponse, VideoUploadRequest
+from models.progress import UserProgress
+from database import db
 import os
 import shutil
 import aiofiles
