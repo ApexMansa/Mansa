@@ -98,19 +98,19 @@ const ProgressPage = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="text-center">
                 <div className="text-3xl font-bold text-amber-600 mb-2">
-                  {userProgress.completedModules}/{userProgress.totalModules}
+                  {userProgress.completed_modules}/{userProgress.total_modules}
                 </div>
                 <p className="text-gray-600">Modules Terminés</p>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-amber-600 mb-2">
-                  {userProgress.totalWatchTime}h
+                  {userProgress.total_watch_time}h
                 </div>
                 <p className="text-gray-600">Temps de Visionnage</p>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-amber-600 mb-2">
-                  {userProgress.exercisesCompleted}
+                  {userProgress.exercises_completed}
                 </div>
                 <p className="text-gray-600">Exercices Réalisés</p>
               </div>
@@ -119,9 +119,9 @@ const ProgressPage = () => {
             <div className="mt-6">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-gray-700 font-medium">Progression</span>
-                <span className="text-gray-700 font-medium">{userProgress.overallProgress}%</span>
+                <span className="text-gray-700 font-medium">{userProgress.overall_progress}%</span>
               </div>
-              <Progress value={userProgress.overallProgress} className="h-4" />
+              <Progress value={userProgress.overall_progress} className="h-4" />
             </div>
           </CardContent>
         </Card>
